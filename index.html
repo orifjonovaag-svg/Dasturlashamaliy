@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Master Quiz — 60 Savollik Interaktiv O'yin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Silk & Satin Pastel Palette from Reference Images */
+      --bg-ivory: #FAF6EE;
+      --bg-cream: #F3ECE0;
+      --card-surface: rgba(255, 253, 249, 0.84);
+      --sky-silk: #AEE2F8;
+      --sky-deep: #3898C6;
+      --mint-silk: #9EEAE4;
+      --mint-deep: #2A9D8F;
+      --sage-silk: #A9D1A9;
+      --sage-deep: #4A8B5C;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    code, pre {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Fullscreen Silky Animated Background Canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Foreground Refined Kinetic Burst Effects Canvas */
+    #fxCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Luxurious Satin Frosted Glass Containers */
+    .glass-panel {
+      background: var(--card-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(174, 226, 248, 0.55);
+      box-shadow:
+        0 20px 45px -15px rgba(30, 58, 95, 0.08),
+        0 4px 16px -4px rgba(42, 157, 143, 0.06),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Option Button Hover & Selection Effects */
+    .option-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #6CC4EC;
+      background: linear-gradient(135deg, rgba(216, 241, 252, 0.55), rgba(210, 247, 244, 0.55));
+      box-shadow: 0 12px 24px -8px rgba(56, 152, 198, 0.18);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.992);
+    }
+
+    .option-correct {
+      background: linear-gradient(135deg, rgba(220, 240, 220, 0.95), rgba(210, 247, 244, 0.92)) !important;
+      border-color: #529E6B !important;
+      box-shadow: 0 10px 26px -6px rgba(82, 158, 107, 0.28) !important;
+      animation: pulseSuccess 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-wrong {
+      background: linear-gradient(135deg, rgba(254, 226, 226, 0.92), rgba(255, 241, 242, 0.95)) !important;
+      border-color: #E11D48 !important;
+      box-shadow: 0 10px 24px -6px rgba(225, 29, 72, 0.2) !important;
+      animation: shakeError 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes pulseSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeError {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(3px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
+    /* Refined Kinetic "BUF!" Typography Entrance */
+    @keyframes kineticBufReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.78) translateY(12px);
+        letter-spacing: 0.18em;
+        filter: blur(6px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0);
+        letter-spacing: 0.04em;
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        letter-spacing: 0.02em;
+      }
+    }
+
+    .buf-badge {
+      animation: kineticBufReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Minimalist Editorial Portrait Gentle Motion */
+    @keyframes portraitFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sticker-appear {
+      animation: portraitFloat 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes subtleRain {
+      0% {
+        transform: translateY(-4px);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(14px);
+        opacity: 0;
+      }
+    }
+
+    .rain-line {
+      animation: subtleRain 2.1s infinite ease-in-out;
+    }
+    .rain-line:nth-child(2) { animation-delay: 0.7s; }
+    .rain-line:nth-child(3) { animation-delay: 1.4s; }
+
+    /* Voice Equalizer Bars */
+    @keyframes eqWave {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    .eq-bar {
+      width: 3.5px;
+      border-radius: 999px;
+      animation: eqWave 0.65s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.25s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3ECE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9CCFE7;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#AEE2F8]/60 selection:text-slate-900">
+
+  <!-- Dynamic Silky Pastel Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Foreground Refined Kinetic Particle Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between max-w-5xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
+
+    <!-- Top Navigation Bar -->
+    <header class="glass-panel rounded-2xl px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#87CEEB] via-[#7EDCD4] to-[#86B886] flex items-center justify-center shadow-md shadow-[#87CEEB]/30 font-extrabold text-slate-900 text-lg border border-white/70">
+          Py
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-800">
+            Python Master Quiz
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">5 ta asosiy mavzu • 60 ta savol</p>
+        </div>
+      </div>
+
+      <!-- Audio Controls & Uzbek Voice Status -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Voice Speaking Indicator -->
+        <div id="voiceIndicator" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-[#D8F1FC]/90 border border-[#87CEEB] text-slate-700 text-xs font-semibold">
+          <div class="flex items-center gap-0.5 h-4">
+            <span class="eq-bar bg-[#2A9D8F]"></span>
+            <span class="eq-bar bg-[#3898C6]"></span>
+            <span class="eq-bar bg-[#4A8B5C]"></span>
+            <span class="eq-bar bg-[#2A9D8F]"></span>
+            <span class="eq-bar bg-[#3898C6]"></span>
+          </div>
+          <span class="hidden sm:inline">O'zbekcha ovoz...</span>
+        </div>
+
+        <button id="testVoiceBtn" onclick="testVoicePreview()" title="O'zbekcha ovozni sinab ko'rish"
+          class="px-3 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#D8F1FC]/60 border border-[#AEE2F8] text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition shadow-sm">
+          <svg class="w-4 h-4 text-[#2A9D8F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+          </svg>
+          <span class="hidden sm:inline">Ovozni tekshirish</span>
+        </button>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Ovozni yoqish/o'chirish"
+          class="px-3 py-2 rounded-xl bg-[#DCF0DC]/80 hover:bg-[#DCF0DC] border border-[#A9D1A9] text-xs sm:text-sm font-semibold text-[#2E5E3E] flex items-center gap-1.5 transition shadow-sm">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Ovoz: Yoqilgan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="my-6 flex-grow flex items-center justify-center">
+
+      <!-- 1. START / MODE SELECTION SCREEN -->
+      <section id="startScreen" class="w-full space-y-6">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+          <!-- Soft Satin Silk Glow Accents -->
+          <div class="absolute -top-24 -left-24 w-64 h-64 bg-[#AEE2F8]/40 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-[#9EEAE4]/40 rounded-full blur-3xl pointer-events-none"></div>
+
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D8F1FC]/90 border border-[#AEE2F8] text-slate-700 text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#2A9D8F]"></span>
+            O'zbek tilidagi ovozli interaktiv viktorina
+          </span>
+
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-800 mb-4 leading-tight">
+            Python Bilimingizni <span class="bg-gradient-to-r from-[#267DA8] via-[#2A9D8F] to-[#4A8B5C] bg-clip-text text-transparent">60 Ta Savolda</span> Sinang
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-7 leading-relaxed">
+            Tanlangan 5 ta asosiy Python mavzusi bo'yicha bilimingizni baholang. To'g'ri javobda
+            <span class="text-[#267DA8] font-bold">"BUF!"</span> vizual effekti va tabrik ovozi, noto'g'ri javobda esa ruhlantiruvchi ovozli xabar hamrohlik qiladi.
+          </p>
+
+          <!-- 5 Topics Pills -->
+          <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#AEE2F8] text-xs font-semibold text-slate-700 shadow-sm">
+              1. Arifmetika, foiz & mantiq
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#9EEAE4] text-xs font-semibold text-slate-700 shadow-sm">
+              2. Shart operatorlari (if-elif-else)
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#A9D1A9] text-xs font-semibold text-slate-700 shadow-sm">
+              3. while sikli & faktorial
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#AEE2F8] text-xs font-semibold text-slate-700 shadow-sm">
+              4. Ro'yxatlar (list, sort, min/max)
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#9EEAE4] text-xs font-semibold text-slate-700 shadow-sm">
+              5. Funksiyalar (def) & loyiha
+            </span>
+          </div>
+
+          <!-- Game Mode Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+            <!-- Easy 20 -->
+            <button onclick="startGame('easy')"
+              class="group p-5 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#DCF0DC]/50 border border-[#A9D1A9] hover:border-[#6EA87E] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-[#DCF0DC] text-[#3B734B] flex items-center justify-center font-bold text-sm">01</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#DCF0DC] text-[#2E5E3E] text-xs font-bold">20 savol</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-[#2E5E3E] transition">Sodda daraja</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Asosiy sintaksis, oddiy formulalar, shartlar va ro'yxat metodlari.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#3B734B]">
+                <span>Boshlash</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- Medium 20 -->
+            <button onclick="startGame('medium')"
+              class="group p-5 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#D2F7F4]/55 border border-[#9EEAE4] hover:border-[#4CC4BA] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-[#D2F7F4] text-[#1E7A70] flex items-center justify-center font-bold text-sm">02</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#D2F7F4] text-[#1E7A70] text-xs font-bold">20 savol</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-[#1E7A70] transition">O'rtacha daraja</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Kod natijasini topish, while hisoblashlari va parametrli funksiyalar.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#1E7A70]">
+                <span>Boshlash</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- Hard 20 -->
+            <button onclick="startGame('hard')"
+              class="group p-5 rounded-2xl bg-[#FFFDF9]/95 hover:bg-[#D8F1FC]/60 border border-[#AEE2F8] hover:border-[#5BB5E0] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-[#D8F1FC] text-[#216E94] flex items-center justify-center font-bold text-sm">03</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#D8F1FC] text-[#216E94] text-xs font-bold">20 savol</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 group-hover:text-[#216E94] transition">Murakkab daraja</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Chuqur algoritmik masalalar, mantiqiy tuzoqlar va modulli loyiha.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-[#216E94]">
+                <span>Boshlash</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- Full 60 Marathon -->
+            <button onclick="startGame('all')"
+              class="group p-5 rounded-2xl bg-gradient-to-br from-[#D8F1FC] via-[#D2F7F4] to-[#DCF0DC] border-2 border-[#7CCCEB] hover:border-[#3898C6] transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-lg hover:-translate-y-1">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-lg bg-white/90 text-[#216E94] flex items-center justify-center font-extrabold text-xs shadow-sm">ALL</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-slate-800 text-xs font-extrabold shadow-sm">60 savol</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-[#1A5B7A] transition">To'liq Marafon</h3>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">20 sodda + 20 o'rtacha + 20 murakkab — barcha 60 ta savol ketma-ket!</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-400/25 flex items-center justify-between text-xs font-extrabold text-slate-800">
+                <span>Marafonni boshlash</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACTIVE QUIZ GAMEPLAY SCREEN -->
+      <section id="quizScreen" class="hidden w-full space-y-5">
+        <!-- Top Stats & Progress Bar -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span id="difficultyBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-[#DCF0DC] text-[#2E5E3E] border border-[#A9D1A9]">
+                Sodda
+              </span>
+              <span id="topicBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F3ECE0] text-slate-700 border border-[#E2D8C7]">
+                Mavzu
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
+              <div class="flex items-center gap-1.5 text-[#216E94]" title="Ketma-ket to'g'ri javoblar">
+                <span>Seriya: <span id="streakCount">0</span></span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[#2E5E3E]">
+                <span>Ball: <span id="scoreCount">0</span></span>
+              </div>
+              <div class="px-3 py-1 rounded-xl bg-[#D8F1FC]/80 text-slate-800 border border-[#AEE2F8]">
+                <span id="questionProgressText">1 / 60</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Silk Gradient Progress Track -->
+          <div class="w-full h-2.5 bg-[#EFE7D8] rounded-full overflow-hidden border border-[#E2D8C7]/60">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-[#5BB5E0] via-[#4CC4BA] to-[#6EA87E] rounded-full transition-all duration-500" style="width: 2%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+          <!-- Question Text -->
+          <div class="mb-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#2A9D8F] block mb-1.5">
+              Savol #<span id="questionNumberDisplay">1</span>
+            </span>
+            <h2 id="questionText" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug">
+              Savol matni bu yerda ko'rinadi...
+            </h2>
+          </div>
+
+          <!-- Optional Code Snippet Block (Crisp Light Satin IDE style) -->
+          <div id="codeBlockWrapper" class="hidden mb-6 rounded-2xl bg-[#F8F5EE] border border-[#D8CEBE] overflow-hidden shadow-inner">
+            <div class="flex items-center justify-between px-4 py-2 bg-[#EFE8DA] border-b border-[#DFD5C5]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#A9D1A9]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#9EEAE4]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#AEE2F8]"></span>
+              </div>
+              <span class="text-[11px] font-mono font-medium text-slate-500">main.py</span>
+            </div>
+            <pre class="p-4 text-xs sm:text-sm text-slate-800 font-medium overflow-x-auto leading-relaxed"><code id="questionCode"></code></pre>
+          </div>
+
+          <!-- 4 Answer Options Grid -->
+          <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Buttons injected dynamically -->
+          </div>
+
+          <!-- FEEDBACK BANNER (Refined Correct "BUF!" OR Mature Minimalist Sad Portrait) -->
+          <div id="feedbackPanel" class="hidden mt-6 pt-6 border-t border-slate-200/80">
+            <!-- Correct Feedback Content -->
+            <div id="correctFeedbackBox" class="hidden flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#DCF0DC]/90 via-[#D2F7F4]/85 to-[#D8F1FC]/90 border border-[#86B886] shadow-md">
+              <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="buf-badge shrink-0 px-5 py-2.5 rounded-2xl bg-gradient-to-br from-[#3898C6] via-[#2A9D8F] to-[#4A8B5C] text-white font-black text-2xl sm:text-3xl tracking-wider shadow-md select-none border border-white/40">
+                  BUF!
+                </div>
+                <div>
+                  <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">
+                    Savolni to'g'ri topdingiz!
+                  </h4>
+                  <p id="correctExplanation" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                    Ajoyib natija! Bilimingiz mustahkam.
+                  </p>
+                </div>
+              </div>
+
+              <button onclick="nextQuestion()"
+                class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-xl bg-[#2A9D8F] hover:bg-[#238579] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <span>Keyingi savol</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <!-- Wrong Feedback Content with Mature Editorial Minimalist Illustration -->
+            <div id="wrongFeedbackBox" class="hidden flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#FFF5F5] via-[#FAF6EE] to-[#F3ECE0] border border-rose-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <!-- Mature Editorial Vector Illustration: Thoughtful Downcast Person Silhouette with Soft Raindrop Motif -->
+                <div class="sticker-appear shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-b from-[#E6F4FA] to-[#F3ECE0] border border-[#B8DFF2] flex items-center justify-center p-2 shadow-inner relative overflow-hidden">
+                  <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft Cloud Motif -->
+                    <path d="M36 30C36 24.4772 40.4772 20 46 20C49.8 20 53.1 22.1 54.8 25.2C56.1 24.4 57.7 24 59.4 24C64.4 24 68.5 28.1 68.5 33.1C68.5 33.4 68.5 33.7 68.4 34H37.5C36.6 32.8 36 31.5 36 30Z" fill="#BAE6FD"/>
+                    <!-- Subtle Falling Rain Lines -->
+                    <line class="rain-line" x1="43" y1="38" x2="41" y2="46" stroke="#7CCCEB" stroke-width="1.8" stroke-linecap="round"/>
+                    <line class="rain-line" x1="52" y1="39" x2="50" y2="47" stroke="#7CCCEB" stroke-width="1.8" stroke-linecap="round"/>
+                    <line class="rain-line" x1="61" y1="38" x2="59" y2="46" stroke="#7CCCEB" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Editorial Minimalist Person Silhouette (Thoughtful / Chin resting on hand) -->
+                    <!-- Shoulders / Coat -->
+                    <path d="M26 108C28 90 42 82 60 82C78 82 92 90 94 108" fill="#64889E"/>
+                    <path d="M46 83L60 98L74 83" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Neck -->
+                    <rect x="54" y="71" width="12" height="14" rx="5" fill="#E6C3A5"/>
+                    <!-- Head tilted slightly downward -->
+                    <ellipse cx="61" cy="57" rx="15" ry="17" transform="rotate(6 61 57)" fill="#F1D4BA"/>
+                    <!-- Neat Modern Hair Silhouette -->
+                    <path d="M46 54C46 43 54 37 64 38C73 39 78 46 76 55C74 49 69 46 61 46C53 46 49 49 46 54Z" fill="#334155"/>
+                    <!-- Subtle Downcast Eye & Eyebrow -->
+                    <path d="M53 54C55 53 57 53 58 54" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M54 58C55.5 59 57.5 59 58.5 58" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Thoughtful Hand Supporting Chin -->
+                    <path d="M48 92C48 83 52 75 56 72C58 70.5 60 72 59 75L56 84L63 86C65 86.5 65 89 62 90L53 93" fill="#E6C3A5" stroke="#C89E7C" stroke-width="1.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold mb-1">
+                    Noto'g'ri javob tanlandi
+                  </span>
+                  <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">
+                    Keyingi safar albatta topasiz!
+                  </h4>
+                  <p id="wrongExplanation" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    To'g'ri javob yashil rangda ko'rsatildi.
+                  </p>
+                </div>
+              </div>
+
+              <button onclick="nextQuestion()"
+                class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <span>Davom etish</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FINAL RESULTS SUMMARY SCREEN -->
+      <section id="resultScreen" class="hidden w-full">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-6">
+          <div id="resultBadgeIcon" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#AEE2F8] via-[#9EEAE4] to-[#A9D1A9] flex items-center justify-center text-slate-800 font-black text-2xl shadow-md border border-white">
+            100%
+          </div>
+
+          <div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800">O'yin Yakunlandi!</h2>
+            <p id="resultSubtitle" class="text-slate-600 text-sm sm:text-base mt-2">
+              Sizning Python bo'yicha umumiy natijangiz:
+            </p>
+          </div>
+
+          <!-- Score Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+            <div class="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E2D8C7]">
+              <div class="text-xs font-semibold text-slate-500">Jami savollar</div>
+              <div id="resTotal" class="text-2xl font-extrabold text-slate-800 mt-1">60</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#DCF0DC]/75 border border-[#A9D1A9]">
+              <div class="text-xs font-semibold text-[#2E5E3E]">To'g'ri javoblar</div>
+              <div id="resCorrect" class="text-2xl font-extrabold text-[#2E5E3E] mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/90 border border-rose-200">
+              <div class="text-xs font-semibold text-rose-700">Xato javoblar</div>
+              <div id="resWrong" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#D8F1FC]/80 border border-[#AEE2F8]">
+              <div class="text-xs font-semibold text-[#216E94]">Aniqlik darajasi</div>
+              <div id="resPercent" class="text-2xl font-extrabold text-[#216E94] mt-1">0%</div>
+            </div>
+          </div>
+
+          <!-- Topic Breakdown -->
+          <div class="max-w-3xl mx-auto text-left bg-[#FFFDF9]/90 rounded-2xl p-5 border border-[#E2D8C7]">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">
+              Mavzular bo'yicha tahlil:
+            </h3>
+            <div id="topicBreakdownList" class="space-y-3">
+              <!-- Topic bars injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="restartCurrentMode()"
+              class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#3898C6] to-[#2A9D8F] hover:opacity-95 text-white font-bold text-sm shadow-md transition">
+              Qayta o'ynash
+            </button>
+            <button onclick="goHome()"
+              class="px-6 py-3.5 rounded-2xl bg-[#FFFDF9] hover:bg-[#F3ECE0] text-slate-800 font-bold text-sm border border-[#D8CEBE] transition">
+              Bosh menyuga qaytish
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-2 font-medium">
+      Python O'quv Viktorinasi • 5 ta mavzu asosida yaratilgan interaktiv ta'limiy platforma
+    </footer>
+  </div>
+
+  <!-- Center Screen Refined Kinetic "BUF!" Overlay Flash -->
+  <div id="centerBufOverlay" class="fixed inset-0 z-50 pointer-events-none hidden items-center justify-center">
+    <div class="buf-badge text-center select-none px-8 py-5 rounded-3xl bg-[#FFFDF9]/90 backdrop-blur-xl border-2 border-[#86B886] shadow-2xl">
+      <div class="text-5xl sm:text-7xl font-black tracking-wider bg-gradient-to-r from-[#267DA8] via-[#2A9D8F] to-[#4A8B5C] bg-clip-text text-transparent">
+        BUF!
+      </div>
+      <div class="mt-2 px-4 py-1 rounded-full bg-[#DCF0DC] text-[#2E5E3E] font-bold text-xs sm:text-base border border-[#A9D1A9]">
+        Savolni to'g'ri topdingiz!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 60 TA SAVOLDAN IBORAT TO'LIQ BAZA (20 SODDA, 20 O'RTACHA, 20 MURAKKAB)
+    // =========================================================================
+    const TOPICS = {
+      1: "Arifmetika, foiz va mantiq",
+      2: "Shart operatorlari (if-elif-else)",
+      3: "while sikli va raqamlar",
+      4: "Ro'yxatlar (list)",
+      5: "Funksiyalar (def) va loyiha"
+    };
+
+    const QUESTION_BANK = [
+      // ==================== 20 TA SODDA SAVOLLAR (1 - 20) ====================
+      {
+        id: 1, difficulty: "easy", topicId: 1,
+        question: "Python dasturlash tilida butunli bo'lish (qoldiqsiz bo'lish) operatori qaysi?",
+        code: null,
+        options: ["/", "//", "%", "**"],
+        correct: 1,
+        explanation: "'//' operatori bo'linmaning faqat butun qismini qaytaradi (masalan, 7 // 2 == 3)."
+      },
+      {
+        id: 2, difficulty: "easy", topicId: 1,
+        question: "Quyidagi ifoda natijasi nechaga teng bo'ladi?",
+        code: "natija = 200 * 15 / 100\nprint(natija)",
+        options: ["30.0", "15.0", "3000", "20.0"],
+        correct: 0,
+        explanation: "200 ning 15 foizi 30.0 ga teng. '/' operatori har doim float qaytaradi."
+      },
+      {
+        id: 3, difficulty: "easy", topicId: 1,
+        question: "Ikkita sonning o'rta arifmetigini topish formulasi qaysi qatorda to'g'ri yozilgan?",
+        code: null,
+        options: ["a + b / 2", "(a + b) / 2", "(a * b) / 2", "a + b // 2"],
+        correct: 1,
+        explanation: "Avval yig'indi hisoblanishi uchun qavs (a + b) / 2 ishlatiladi."
+      },
+      {
+        id: 4, difficulty: "easy", topicId: 1,
+        question: "Mantiqiy 'True and False' ifodasining natijasi nima bo'ladi?",
+        code: "print(True and False)",
+        options: ["True", "False", "None", "Xatolik"],
+        correct: 1,
+        explanation: "'and' operatori ikkala tomon ham True bo'lgandagina True qaytaradi."
+      },
+      {
+        id: 5, difficulty: "easy", topicId: 2,
+        question: "Python-da shart operatorida 'aks holda, agar...' ma'nosini qaysi kalit so'z bildiradi?",
+        code: null,
+        options: ["elseif", "else if", "elif", "if else"],
+        correct: 2,
+        explanation: "Python-da bir nechta shartlarni ketma-ket tekshirish uchun 'elif' ishlatiladi."
+      },
+      {
+        id: 6, difficulty: "easy", topicId: 2,
+        question: "Agar yosh = 16 bo'lsa, quyidagi kod ekranga nima chiqaradi?",
+        code: "yosh = 16\nif yosh >= 18:\n    print('Voyaga yetgan')\nelse:\n    print('Voyaga yetmagan')",
+        options: ["Voyaga yetgan", "Voyaga yetmagan", "16", "Hech narsa"],
+        correct: 1,
+        explanation: "16 >= 18 sharti False bo'lgani uchun else bloki ishlaydi."
+      },
+      {
+        id: 7, difficulty: "easy", topicId: 2,
+        question: "Sonning juft ekanligini tekshiruvchi to'g'ri shart qaysi?",
+        code: null,
+        options: ["n / 2 == 0", "n % 2 == 0", "n // 2 == 0", "n % 2 == 1"],
+        correct: 1,
+        explanation: "Sonni 2 ga bo'lgandagi qoldiq (n % 2) 0 ga teng bo'lsa, son juft hisoblanadi."
+      },
+      {
+        id: 8, difficulty: "easy", topicId: 2,
+        question: "Kvadratning tomoni 'a' berilgan. Uning perimetrini topish formulasi qaysi?",
+        code: null,
+        options: ["P = a * a", "P = 4 * a", "P = 2 * a", "P = a + 4"],
+        correct: 1,
+        explanation: "Kvadratning 4 ta teng tomoni bor, shuning uchun P = 4 * a."
+      },
+      {
+        id: 9, difficulty: "easy", topicId: 3,
+        question: "while sikli qachon o'z ishini to'xtatadi?",
+        code: null,
+        options: [
+          "Shart True (rost) bo'lganda",
+          "Shart False (yolg'on) bo'lganda",
+          "Har doim 10 marta aylanib",
+          "Hech qachon to'xtamaydi"
+        ],
+        correct: 1,
+        explanation: "while sikli shart True bo'lib turguncha ishlaydi, False bo'lganda to'xtaydi."
+      },
+      {
+        id: 10, difficulty: "easy", topicId: 3,
+        question: "Quyidagi kod nechta sonni ekranga chiqaradi?",
+        code: "i = 1\nwhile i <= 4:\n    print(i)\n    i += 1",
+        options: ["3 ta", "4 ta", "5 ta", "Cheksiz"],
+        correct: 1,
+        explanation: "i qiymati 1, 2, 3, 4 bo'lganda shart bajariladi — jami 4 ta son chiqadi."
+      },
+      {
+        id: 11, difficulty: "easy", topicId: 3,
+        question: "4! (4 faktorial) qiymati nechaga teng?",
+        code: null,
+        options: ["12", "16", "24", "10"],
+        correct: 2,
+        explanation: "4! = 1 * 2 * 3 * 4 = 24."
+      },
+      {
+        id: 12, difficulty: "easy", topicId: 3,
+        question: "Sikl ichida 'i += 1' yozilmasa qanday holat yuz beradi?",
+        code: "i = 1\nwhile i <= 5:\n    print(i)",
+        options: [
+          "Sintaksis xatolik beradi",
+          "Cheksiz sikl (Infinite loop) hosil bo'ladi",
+          "Sikl umuman ishlamaydi",
+          "Faqat 5 chiqadi"
+        ],
+        correct: 1,
+        explanation: "i o'zgarmagani sababli i <= 5 sharti doimo True bo'lib qoladi va sikl cheksiz aylanadi."
+      },
+      {
+        id: 13, difficulty: "easy", topicId: 4,
+        question: "Python-da ro'yxat (list) qaysi qavslar yordamida yaratiladi?",
+        code: null,
+        options: ["( )", "{ }", "[ ]", "< >"],
+        correct: 2,
+        explanation: "Ro'yxatlar kvadrat qavslar [ ] ichida yaratiladi."
+      },
+      {
+        id: 14, difficulty: "easy", topicId: 4,
+        question: "Ro'yxatning oxiriga yangi element qo'shish uchun qaysi metod ishlatiladi?",
+        code: "mevalar = ['olma', 'banan']",
+        options: ["add()", "append()", "insert_end()", "push()"],
+        correct: 1,
+        explanation: "append() metodi ro'yxat oxiriga bitta yangi element qo'shadi."
+      },
+      {
+        id: 15, difficulty: "easy", topicId: 4,
+        question: "Quyidagi ro'yxatdagi eng katta elementni qaysi funksiya aniqlaydi?",
+        code: "sonlar = [14, 5, 89, 23]",
+        options: ["top(sonlar)", "max(sonlar)", "big(sonlar)", "high(sonlar)"],
+        correct: 1,
+        explanation: "max() o'rnatilgan funksiyasi ro'yxatdagi eng katta qiymatni qaytaradi (89)."
+      },
+      {
+        id: 16, difficulty: "easy", topicId: 4,
+        question: "Ro'yxat elementlarini o'sish tartibida saralash metodi qaysi?",
+        code: null,
+        options: ["sonlar.order()", "sonlar.sort()", "sonlar.up()", "sonlar.arrange()"],
+        correct: 1,
+        explanation: "sort() metodi ro'yxat elementlarini o'sish tartibida saralaydi."
+      },
+      {
+        id: 17, difficulty: "easy", topicId: 5,
+        question: "Python-da yangi funksiya e'lon qilish uchun qaysi kalit so'z ishlatiladi?",
+        code: null,
+        options: ["func", "function", "def", "define"],
+        correct: 2,
+        explanation: "Funksiyalar 'def' kalit so'zi bilan yaratiladi."
+      },
+      {
+        id: 18, difficulty: "easy", topicId: 5,
+        question: "Funksiyadan natijani tashqariga qaytarish uchun qaysi operator ishlatiladi?",
+        code: null,
+        options: ["send", "output", "return", "give"],
+        correct: 2,
+        explanation: "'return' operatori funksiyani yakunlaydi va qiymatni qaytaradi."
+      },
+      {
+        id: 19, difficulty: "easy", topicId: 5,
+        question: "Quyidagi funksiya chaqirilganda ekranga nima chiqadi?",
+        code: "def salom_ber(ism):\n    print('Salom, ' + ism)\n\nsalom_ber('Ali')",
+        options: ["Salom, ism", "Salom, Ali", "Ali", "Xatolik"],
+        correct: 1,
+        explanation: "'ism' parametriga 'Ali' qiymati uzatiladi va 'Salom, Ali' chop etiladi."
+      },
+      {
+        id: 20, difficulty: "easy", topicId: 5,
+        question: "Katta dasturni kichik funksiyalarga ajratishning asosiy foydasi nima?",
+        code: null,
+        options: [
+          "Kodni qayta ishlatish va o'qishni osonlashtiradi",
+          "Dasturni sekinlashtiradi",
+          "O'zgaruvchilarni yo'q qiladi",
+          "Faqat grafik o'yinlar uchun kerak"
+        ],
+        correct: 0,
+        explanation: "Funksiyalar kodni modulli qiladi, takrorlanishni kamaytiradi va xatolarni topishni osonlashtiradi."
+      },
+
+      // ==================== 20 TA O'RTACHA SAVOLLAR (21 - 40) ====================
+      {
+        id: 21, difficulty: "medium", topicId: 1,
+        question: "Quyidagi kod bajarilganda ekranga nima chiqadi?",
+        code: "x = 17\ny = 5\nprint(x // y, x % y)",
+        options: ["3.4 2", "3 2", "2 3", "3 5"],
+        correct: 1,
+        explanation: "17 // 5 = 3 (butun qism), 17 % 5 = 2 (qoldiq)."
+      },
+      {
+        id: 22, difficulty: "medium", topicId: 1,
+        question: "Mahsulot narxi 120 000 so'm. 25% chegirmadan keyingi narx qaysi kod bilan to'g'ri topiladi?",
+        code: "narx = 120000",
+        options: [
+          "narx - 25",
+          "narx * 0.25",
+          "narx * (1 - 25 / 100)",
+          "narx / 25"
+        ],
+        correct: 2,
+        explanation: "25% chegirma bo'lsa, narxning 75% qismi (1 - 0.25 = 0.75) to'lanadi: 90 000 so'm."
+      },
+      {
+        id: 23, difficulty: "medium", topicId: 1,
+        question: "Mantiqiy ifoda natijasini aniqlang:",
+        code: "a = 10\nb = 20\nprint(not (a > 5 and b < 15))",
+        options: ["True", "False", "None", "10"],
+        correct: 0,
+        explanation: "(10 > 5 and 20 < 15) -> (True and False) -> False. 'not False' esa True bo'ladi."
+      },
+      {
+        id: 24, difficulty: "medium", topicId: 1,
+        question: "Uchta imtihon ballari: 80, 90, 85. O'rtacha ballni 1 xona aniqlikda yaxlitlab chiqaruvchi kod qaysi?",
+        code: "ortacha = (80 + 90 + 85) / 3",
+        options: ["round(ortacha, 1)", "int(ortacha)", "ortacha % 1", "floor(ortacha)"],
+        correct: 0,
+        explanation: "round(85.0, 1) sonni verguldan keyin 1 xona aniqlikda yaxlitlaydi."
+      },
+      {
+        id: 25, difficulty: "medium", topicId: 2,
+        question: "Baholash tizimida ball = 86 bo'lsa, quyidagi kod qanday natija beradi?",
+        code: "ball = 86\nif ball >= 86:\n    print('5')\nelif ball >= 71:\n    print('4')\nelse:\n    print('3')",
+        options: ["5", "4", "3", "5 va 4"],
+        correct: 0,
+        explanation: "Birinchi shart (86 >= 86) True bo'lgani uchun '5' chiqadi va qolgan shartlar tekshirilmaydi."
+      },
+      {
+        id: 26, difficulty: "medium", topicId: 2,
+        question: "Tomonlari a, b, c bo'lgan uchburchak mavjud bo'lishi uchun qaysi shart bajarilishi shart?",
+        code: null,
+        options: [
+          "a + b > c and a + c > b and b + c > a",
+          "a == b and b == c",
+          "a + b == c",
+          "a * b > c"
+        ],
+        correct: 0,
+        explanation: "Uchburchak tengsizligi: har qanday ikki tomon yig'indisi uchinchi tomondan katta bo'lishi kerak."
+      },
+      {
+        id: 27, difficulty: "medium", topicId: 2,
+        question: "Quyidagi kod nimani aniqlaydi?",
+        code: "n = -7\nif n > 0:\n    print('Musbat')\nelif n < 0:\n    print('Manfiy')\nelse:\n    print('Nol')",
+        options: ["Musbat", "Manfiy", "Nol", "Juft"],
+        correct: 1,
+        explanation: "n = -7 bo'lgani uchun n < 0 sharti bajariladi va 'Manfiy' chiqadi."
+      },
+      {
+        id: 28, difficulty: "medium", topicId: 2,
+        question: "10 dan 20 gacha (10 va 20 ham kiradi) oraliqni tekshiruvchi Python sharti qaysi?",
+        code: null,
+        options: ["10 <= x <= 20", "10 < x < 20", "x >= 10 or x <= 20", "x in 10..20"],
+        correct: 0,
+        explanation: "Python-da qo'sh tengsizlik '10 <= x <= 20' ko'rinishida chiroyli yoziladi."
+      },
+      {
+        id: 29, difficulty: "medium", topicId: 3,
+        question: "Quyidagi while sikli yakunida 's' o'zgaruvchisi nechaga teng bo'ladi?",
+        code: "i = 1\ns = 0\nwhile i <= 5:\n    s += i\n    i += 1\nprint(s)",
+        options: ["10", "15", "5", "20"],
+        correct: 1,
+        explanation: "1 + 2 + 3 + 4 + 5 = 15."
+      },
+      {
+        id: 30, difficulty: "medium", topicId: 3,
+        question: "Sonning oxirgi raqamini ajratib olish uchun qaysi amal ishlatiladi?",
+        code: "n = 483",
+        options: ["n // 10", "n % 10", "n / 10", "n % 100"],
+        correct: 1,
+        explanation: "483 % 10 natijasi 3 ga teng — bu sonning oxirgi raqami."
+      },
+      {
+        id: 31, difficulty: "medium", topicId: 3,
+        question: "Quyidagi kod ekranga necha chiqaradi?",
+        code: "n = 5\nfakt = 1\nwhile n > 1:\n    fakt *= n\n    n -= 1\nprint(fakt)",
+        options: ["24", "60", "120", "15"],
+        correct: 2,
+        explanation: "5 * 4 * 3 * 2 = 120 (5 faktorial)."
+      },
+      {
+        id: 32, difficulty: "medium", topicId: 3,
+        question: "Sikl ichida 'break' operatori uchrasa nima sodir bo'ladi?",
+        code: null,
+        options: [
+          "Joriy qadamni tashlab o'tadi",
+          "Siklni darhol to'xtatib, undan chiqib ketadi",
+          "Dasturni butunlay o'chiradi",
+          "Sikl boshiga qaytadi"
+        ],
+        correct: 1,
+        explanation: "'break' sikl sharti True bo'lsa ham siklni muddatidan oldin to'xtatadi."
+      },
+      {
+        id: 33, difficulty: "medium", topicId: 4,
+        question: "Quyidagi ro'yxat amallaridan keyin natija nima bo'ladi?",
+        code: "sonlar = [10, 20, 30, 20]\nsonlar.remove(20)\nprint(sonlar)",
+        options: ["[10, 30]", "[10, 30, 20]", "[10, 20, 30]", "Xatolik"],
+        correct: 1,
+        explanation: "remove(20) ro'yxatda uchragan BIRINCHI 20 elementini o'chiradi."
+      },
+      {
+        id: 34, difficulty: "medium", topicId: 4,
+        question: "Ro'yxatni kamayish (kattadan kichikka) tartibida saralash qanday yoziladi?",
+        code: "a = [3, 9, 1, 7]",
+        options: [
+          "a.sort(reverse=True)",
+          "a.sort(desc=True)",
+          "a.reverse_sort()",
+          "a.sort(-1)"
+        ],
+        correct: 0,
+        explanation: "sort(reverse=True) elementlarni kamayish tartibida joylashtiradi: [9, 7, 3, 1]."
+      },
+      {
+        id: 35, difficulty: "medium", topicId: 4,
+        question: "Ro'yxat elementlarining o'rtacha qiymatini topish formulasi qaysi?",
+        code: "ballar = [80, 90, 100]",
+        options: [
+          "sum(ballar) / len(ballar)",
+          "max(ballar) / min(ballar)",
+          "len(ballar) / sum(ballar)",
+          "avg(ballar)"
+        ],
+        correct: 0,
+        explanation: "sum() yig'indini, len() esa elementlar sonini beradi: 270 / 3 = 90.0."
+      },
+      {
+        id: 36, difficulty: "medium", topicId: 4,
+        question: "Ro'yxatning oxirgi elementini o'chirib, uning qiymatini qaytaruvchi metod qaysi?",
+        code: null,
+        options: ["del()", "pop()", "clear()", "cut()"],
+        correct: 1,
+        explanation: "pop() metodi (indeks berilmasa) oxirgi elementni sug'urib oladi."
+      },
+      {
+        id: 37, difficulty: "medium", topicId: 5,
+        question: "Quyidagi funksiya natijasi nima bo'ladi?",
+        code: "def kvadrat(x=4):\n    return x ** 2\n\nprint(kvadrat() + kvadrat(3))",
+        options: ["7", "25", "16", "13"],
+        correct: 1,
+        explanation: "kvadrat() standart 4 ni oladi (4**2 = 16), kvadrat(3) esa 9 qaytaradi. 16 + 9 = 25."
+      },
+      {
+        id: 38, difficulty: "medium", topicId: 5,
+        question: "Agar funksiyada 'return' yozilmasa, u chaqirilganda qanday qiymat qaytaradi?",
+        code: "def test():\n    x = 5 + 5\n\nprint(test())",
+        options: ["10", "0", "None", "False"],
+        correct: 2,
+        explanation: "return bo'lmagan funksiya sukut bo'yicha 'None' qaytaradi."
+      },
+      {
+        id: 39, difficulty: "medium", topicId: 5,
+        question: "Funksiya ichida e'lon qilingan o'zgaruvchi qanday nomlanadi?",
+        code: null,
+        options: [
+          "Global o'zgaruvchi",
+          "Lokal (mahalliy) o'zgaruvchi",
+          "Tashqi o'zgaruvchi",
+          "Doimiy o'zgaruvchi"
+        ],
+        correct: 1,
+        explanation: "Funksiya ichida yaratilgan o'zgaruvchi lokal bo'lib, faqat shu funksiya ichida ko'rinadi."
+      },
+      {
+        id: 40, difficulty: "medium", topicId: 5,
+        question: "Kichik kalkulyator loyihasida menyu va amallarni funksiyalarga ajratishda eng to'g'ri yondashuv qaysi?",
+        code: null,
+        options: [
+          "Har bir amal (qoshish, ayirish...) uchun alohida funksiya tuzish",
+          "Barcha kodni bitta 500 qatorlik while ichiga yozish",
+          "Funksiyalardan umuman foydalanmaslik",
+          "Har bir son uchun alohida fayl ochish"
+        ],
+        correct: 0,
+        explanation: "Har bir mantiqiy vazifani alohida funksiyaga ajratish kodni toza va boshqarishga qulay qiladi."
+      },
+
+      // ==================== 20 TA MURAKKAB SAVOLLAR (41 - 60) ====================
+      {
+        id: 41, difficulty: "hard", topicId: 1,
+        question: "Operatorlar ustuvorligi (precedence) bo'yicha quyidagi ifoda natijasini toping:",
+        code: "res = 2 + 3 * 2 ** 2 - 10 // 3\nprint(res)",
+        options: ["11", "17", "10.66", "13"],
+        correct: 0,
+        explanation: "1) 2**2 = 4; 2) 3*4 = 12; 3) 10//3 = 3; 4) 2 + 12 - 3 = 11."
+      },
+      {
+        id: 42, difficulty: "hard", topicId: 1,
+        question: "Python-da 'and' va 'or' qisqa tutashuv (short-circuit) qoidasiga ko'ra ekranga nima chiqadi?",
+        code: "print(0 or 5 and 8 or 10)",
+        options: ["True", "8", "5", "0"],
+        correct: 1,
+        explanation: "'and' ustunroq: (5 and 8) -> 8. Keyin (0 or 8 or 10) -> birinchi rost qiymat 8 qaytadi."
+      },
+      {
+        id: 43, difficulty: "hard", topicId: 1,
+        question: "Bank omonati: boshlang'ich summa S = 1000, yillik 10% murakkab foiz bilan 2 yildan keyin qancha bo'ladi?",
+        code: "S = 1000\nr = 0.10\nS = S * (1 + r) ** 2\nprint(round(S, 2))",
+        options: ["1200.0", "1210.0", "1100.0", "1220.0"],
+        correct: 1,
+        explanation: "1-yil: 1100, 2-yil: 1100 * 1.1 = 1210.0."
+      },
+      {
+        id: 44, difficulty: "hard", topicId: 1,
+        question: "Quyidagi taqqoslash va float aniqligi natijasi qanday?",
+        code: "print(0.1 + 0.2 == 0.3, round(0.1 + 0.2, 1) == 0.3)",
+        options: ["True True", "False True", "True False", "False False"],
+        correct: 1,
+        explanation: "Ikkilik suzuvchi nuqta sabab 0.1 + 0.2 = 0.30000000000000004 (False), yaxlitlanganda esa True."
+      },
+      {
+        id: 45, difficulty: "hard", topicId: 2,
+        question: "Kabisa yilini (Leap year) aniq tekshiruvchi shart qaysi?",
+        code: null,
+        options: [
+          "yil % 4 == 0",
+          "(yil % 4 == 0 and yil % 100 != 0) or (yil % 400 == 0)",
+          "yil % 400 == 0 and yil % 100 == 0",
+          "yil % 4 == 0 or yil % 100 == 0"
+        ],
+        correct: 1,
+        explanation: "Kabisa yili 4 ga bo'linishi va 100 ga bo'linmasligi kerak, yoki 400 ga qoldiqsiz bo'linishi shart."
+      },
+      {
+        id: 46, difficulty: "hard", topicId: 2,
+        question: "Ichma-ich shartlar (nested if) bajarilganda natija nima bo'ladi?",
+        code: "a, b, c = 12, 25, 18\nif a > b:\n    res = a if a > c else c\nelse:\n    res = b if b > c else c\nprint(res)",
+        options: ["12", "25", "18", "None"],
+        correct: 1,
+        explanation: "a > b (12 > 25) False bo'lgani uchun else ishlaydi: b > c (25 > 18) True, demak res = 25."
+      },
+      {
+        id: 47, difficulty: "hard", topicId: 2,
+        question: "To'g'ri burchakli uchburchakning gipotenuzasi c = 5, bir kateti a = 3 bo'lsa, yuzasini toping:",
+        code: "a, c = 3, 5\nb = (c**2 - a**2) ** 0.5\nS = (a * b) / 2\nprint(S)",
+        options: ["6.0", "7.5", "12.0", "15.0"],
+        correct: 0,
+        explanation: "Pifagor teoremasi: b = sqrt(25 - 9) = 4. Yuza S = (3 * 4) / 2 = 6.0."
+      },
+      {
+        id: 48, difficulty: "hard", topicId: 2,
+        question: "Bo'sh ro'yxat va bo'sh satr bilan mantiqiy shart qanday ishlaydi?",
+        code: "items = []\nif items:\n    print('Bor')\nelse:\n    print('Bosh')",
+        options: ["Bor", "Bosh", "TypeError", "None"],
+        correct: 1,
+        explanation: "Python-da bo'sh kolleksiyalar ([], '', 0) mantiqiy kontekstda False hisoblanadi."
+      },
+      {
+        id: 49, difficulty: "hard", topicId: 3,
+        question: "Quyidagi kod berilgan sonning raqamlari yig'indisini hisoblaydi. Natija nechaga teng?",
+        code: "n = 4729\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)",
+        options: ["22", "18", "20", "4729"],
+        correct: 0,
+        explanation: "9 + 2 + 7 + 4 = 22."
+      },
+      {
+        id: 50, difficulty: "hard", topicId: 3,
+        question: "Quyidagi while sikli sonni teskari (reverse) aylantiradi. Natijani toping:",
+        code: "n = 1204\nrev = 0\nwhile n > 0:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(rev)",
+        options: ["4021", "421", "1204", "4012"],
+        correct: 0,
+        explanation: "Raqamlar oxiridan olinib rev ga qo'shiladi: 4 -> 40 -> 402 -> 4021."
+      },
+      {
+        id: 51, difficulty: "hard", topicId: 3,
+        question: "Continue operatori bilan yozilgan sikl natijasi qanday?",
+        code: "i = 0\ns = 0\nwhile i < 6:\n    i += 1\n    if i % 2 == 0:\n        continue\n    s += i\nprint(s)",
+        options: ["9", "12", "15", "21"],
+        correct: 0,
+        explanation: "Juft sonlar (2, 4, 6) tashlab o'tiladi. Faqat toq sonlar (1 + 3 + 5 = 9) qo'shiladi."
+      },
+      {
+        id: 52, difficulty: "hard", topicId: 3,
+        question: "Ikki sonning EKUB (Eng Katta Umumiy Bo'luvchi) ini topuvchi Evklid algoritmi natijasi:",
+        code: "a, b = 48, 18\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",
+        options: ["6", "12", "3", "18"],
+        correct: 0,
+        explanation: "(48, 18) -> (18, 12) -> (12, 6) -> (6, 0). Natija: 6."
+      },
+      {
+        id: 53, difficulty: "hard", topicId: 4,
+        question: "Ro'yxat nusxalashdagi muhim farq: quyidagi kod ekranga nima chiqaradi?",
+        code: "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+        options: ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "Xatolik"],
+        correct: 1,
+        explanation: "b = a yangi nusxa yaratmaydi, ikkalasi xotiradagi bitta ro'yxatga ishora qiladi."
+      },
+      {
+        id: 54, difficulty: "hard", topicId: 4,
+        question: "Ro'yxatdan faqat juft sonlarni ajratib oluvchi list comprehension qaysi?",
+        code: "nums = [1, 2, 3, 4, 5, 6]",
+        options: [
+          "[x for x in nums if x % 2 == 0]",
+          "[x % 2 == 0 for x in nums]",
+          "[if x % 2 == 0: x for x in nums]",
+          "nums.filter(even)"
+        ],
+        correct: 0,
+        explanation: "List comprehension sintaksisi: [ifoda for element in royxat if shart] -> [2, 4, 6]."
+      },
+      {
+        id: 55, difficulty: "hard", topicId: 4,
+        question: "Ro'yxatdagi ikkinchi eng katta elementni topish kodi qaysi?",
+        code: "a = [15, 42, 8, 42, 23]",
+        options: [
+          "sorted(set(a))[-2]",
+          "a.sort()[-2]",
+          "max(a) - 1",
+          "a[1]"
+        ],
+        correct: 0,
+        explanation: "set(a) takroriy 42 ni olib tashlaydi, sorted() saralaydi, [-2] esa 23 ni qaytaradi."
+      },
+      {
+        id: 56, difficulty: "hard", topicId: 4,
+        question: "Slicing (kesib olish) amali natijasini aniqlang:",
+        code: "lst = [10, 20, 30, 40, 50]\nprint(lst[1:4][::-1])",
+        options: ["[40, 30, 20]", "[50, 40, 30]", "[20, 30, 40]", "[40, 30]"],
+        correct: 0,
+        explanation: "lst[1:4] -> [20, 30, 40]. Keyin [::-1] uni teskari o'giradi -> [40, 30, 20]."
+      },
+      {
+        id: 57, difficulty: "hard", topicId: 5,
+        question: "O'zgaruvchan miqdordagi argumentlarni qabul qiluvchi funksiya natijasi nima?",
+        code: "def yigindi(*sonlar):\n    return sum(sonlar)\n\nprint(yigindi(4, 6, 10, 5))",
+        options: ["25", "(4, 6, 10, 5)", "4", "TypeError"],
+        correct: 0,
+        explanation: "*sonlar barcha argumentlarni kortejga yig'adi, sum() esa ularning yig'indisini (25) qaytaradi."
+      },
+      {
+        id: 58, difficulty: "hard", topicId: 5,
+        question: "Funksiyada standart (default) o'zgaruvchi sifatida bo'sh ro'yxat berilganda nima sodir bo'ladi?",
+        code: "def qosh(x, lst=[]):\n    lst.append(x)\n    return lst\n\nqosh(1)\nprint(qosh(2))",
+        options: ["[2]", "[1, 2]", "[1]", "Xatolik"],
+        correct: 1,
+        explanation: "Mutable default argument funksiya e'lon qilinganda bir marta yaratiladi va chaqiruvlar orasida saqlanib qoladi: [1, 2]."
+      },
+      {
+        id: 59, difficulty: "hard", topicId: 5,
+        question: "Rekursiv funksiya yordamida faktorial hisoblashda baza sharti (base case) bo'lmasa nima bo'ladi?",
+        code: "def f(n):\n    return n * f(n - 1)",
+        options: [
+          "0 qaytaradi",
+          "RecursionError xatoligi yuz beradi",
+          "1 qaytaradi",
+          "Avtomatik to'xtaydi"
+        ],
+        correct: 1,
+        explanation: "To'xtash sharti bo'lmagan rekursiya chaqiruvlar stekini to'ldirib RecursionError beradi."
+      },
+      {
+        id: 60, difficulty: "hard", topicId: 5,
+        question: "Kichik loyihada funksiyalarni birlashtirish: quyidagi kod ekranga nima chiqaradi?",
+        code: "def foiz(summa, p):\n    return summa * p / 100\n\ndef yakuniy_narx(summa, chegirma):\n    return summa - foiz(summa, chegirma)\n\nprint(int(yakuniy_narx(50000, 20)))",
+        options: ["10000", "40000", "50000", "30000"],
+        correct: 1,
+        explanation: "foiz(50000, 20) = 10000. yakuniy_narx esa 50000 - 10000 = 40000 qaytaradi."
+      }
+    ];
+
+    // =========================================================================
+    // 2. NATURAL & ACCURATE UZBEK VOICE ENGINE (O'zbekcha aniq talaffuz tizimi)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    let activeTtsAudio = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function stopAllSpeech() {
+      if (activeTtsAudio) {
+        activeTtsAudio.pause();
+        activeTtsAudio.currentTime = 0;
+        activeTtsAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      setVoiceIndicator(false);
+    }
+
+    function setVoiceIndicator(active) {
+      const indicator = document.getElementById('voiceIndicator');
+      if (!indicator) return;
+      if (active) {
+        indicator.classList.remove('hidden');
+        indicator.classList.add('flex');
+      } else {
+        indicator.classList.add('hidden');
+        indicator.classList.remove('flex');
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+
+      if (soundEnabled) {
+        initAudio();
+        icon.textContent = '🔊';
+        label.textContent = 'Ovoz: Yoqilgan';
+        btn.className = "px-3 py-2 rounded-xl bg-[#DCF0DC]/80 hover:bg-[#DCF0DC] border border-[#A9D1A9] text-xs sm:text-sm font-semibold text-[#2E5E3E] flex items-center gap-1.5 transition shadow-sm";
+      } else {
+        stopAllSpeech();
+        icon.textContent = '🔇';
+        label.textContent = "Ovoz: O'chirilgan";
+        btn.className = "px-3 py-2 rounded-xl bg-[#F3ECE0] hover:bg-[#E8DEC9] border border-[#D8CEBE] text-xs sm:text-sm font-semibold text-slate-500 flex items-center gap-1.5 transition shadow-sm";
+      }
+    }
+
+    // Refined, sleek glass chime + deep warm pulse for "BUF!"
+    function playBufSoundEffect() {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      // Subtle warm sub-pulse
+      const oscPulse = audioCtx.createOscillator();
+      const gainPulse = audioCtx.createGain();
+      oscPulse.type = 'sine';
+      oscPulse.frequency.setValueAtTime(140, now);
+      oscPulse.frequency.exponentialRampToValueAtTime(48, now + 0.24);
+
+      gainPulse.gain.setValueAtTime(0.45, now);
+      gainPulse.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      oscPulse.connect(gainPulse);
+      gainPulse.connect(audioCtx.destination);
+      oscPulse.start(now);
+      oscPulse.stop(now + 0.3);
+
+      // Refined silk-bell harmonic triad (C5, G5, B5, D6)
+      const notes = [523.25, 783.99, 987.77, 1174.66];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const startTime = now + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.16, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.48);
+      });
+    }
+
+    // Soft calm two-note marimba/bell tone for wrong answer
+    function playWrongSoundEffect() {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const notes = [349.23, 293.66]; // F4 -> D4 calm interval
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const startTime = now + idx * 0.18;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.16, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.36);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.38);
+      });
+    }
+
+    /**
+     * Converts Latin-script Uzbek into exact phonetic Turkish orthography
+     * so `tr-TR` speech engines pronounce Uzbek words almost identically to a native speaker!
+     */
+    function uzbekToTurkishPhonetic(uzText) {
+      return uzText
+        .replace(/o['‘’`]/gi, (m) => (m[0] === 'O' ? 'Ö' : 'ö'))
+        .replace(/g['‘’`]/gi, (m) => (m[0] === 'G' ? 'Ğ' : 'ğ'))
+        .replace(/sh/gi, (m) => (m[0] === 'S' ? 'Ş' : 'ş'))
+        .replace(/ch/gi, (m) => (m[0] === 'C' ? 'Ç' : 'ç'))
+        .replace(/x/gi, (m) => (m === 'X' ? 'H' : 'h'))
+        // In Uzbek, unrounded 'i' in back-vowel words like "topdingiz" / "topasiz" sounds closer to Turkish 'ı'
+        .replace(/topdingiz/gi, 'topdıngız')
+        .replace(/topasiz/gi, 'topasız')
+        .replace(/savolni/gi, 'savolnı');
+    }
+
+    /**
+     * Multi-layer Natural Uzbek Speech Synthesis:
+     * Layer 1: Authentic `uz` TTS stream (if network permits) for 100% native Uzbek pronunciation.
+     * Layer 2: Native browser `uz-UZ` voice if installed on OS.
+     * Layer 3: High-accuracy `tr-TR` phonetic transliteration fallback (never falls back to broken English!).
+     */
+    function speakUzbekPhrase(uzbekText, isPositive = true) {
+      if (!soundEnabled) return;
+      stopAllSpeech();
+
+      // Layer 1: Try native Uzbek TTS audio endpoint first
+      try {
+        const encoded = encodeURIComponent(uzbekText);
+        const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=uz&q=${encoded}`;
+        const audio = new Audio(ttsUrl);
+        audio.playbackRate = 1.0;
+        activeTtsAudio = audio;
+
+        audio.onplay = () => setVoiceIndicator(true);
+        audio.onended = () => {
+          setVoiceIndicator(false);
+          activeTtsAudio = null;
+        };
+        audio.onerror = () => {
+          activeTtsAudio = null;
+          speakWithLocalPhoneticEngine(uzbekText, isPositive);
+        };
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            activeTtsAudio = null;
+            speakWithLocalPhoneticEngine(uzbekText, isPositive);
+          });
+        }
+      } catch (e) {
+        speakWithLocalPhoneticEngine(uzbekText, isPositive);
+      }
+    }
+
+    function speakWithLocalPhoneticEngine(uzbekText, isPositive) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const voices = window.speechSynthesis.getVoices();
+
+        const uzVoice = voices.find(v => v.lang.toLowerCase().startsWith('uz'));
+        const trVoice = voices.find(v => v.lang.toLowerCase().startsWith('tr'));
+        const kkVoice = voices.find(v => v.lang.toLowerCase().startsWith('kk'));
+
+        const utterance = new SpeechSynthesisUtterance();
+
+        if (uzVoice) {
+          utterance.voice = uzVoice;
+          utterance.lang = uzVoice.lang;
+          utterance.text = uzbekText;
+        } else if (trVoice) {
+          // Turkish voice with Uzbek-to-Turkish phonetic mapping gives remarkably clear Uzbek pronunciation
+          utterance.voice = trVoice;
+          utterance.lang = trVoice.lang;
+          utterance.text = uzbekToTurkishPhonetic(uzbekText);
+        } else if (kkVoice) {
+          utterance.voice = kkVoice;
+          utterance.lang = kkVoice.lang;
+          utterance.text = uzbekText;
+        } else {
+          // Even without a specific tr/uz voice object, setting lang='tr-TR' with phonetic text forces Turkic vowel/consonant rules
+          utterance.lang = 'tr-TR';
+          utterance.text = uzbekToTurkishPhonetic(uzbekText);
+        }
+
+        utterance.rate = 0.94;
+        utterance.pitch = isPositive ? 1.04 : 0.96;
+        utterance.volume = 1.0;
+
+        utterance.onstart = () => setVoiceIndicator(true);
+        utterance.onend = () => setVoiceIndicator(false);
+        utterance.onerror = () => setVoiceIndicator(false);
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        setVoiceIndicator(false);
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function testVoicePreview() {
+      if (!soundEnabled) toggleSound();
+      initAudio();
+      playBufSoundEffect();
+      triggerBufExplosion();
+      setTimeout(() => {
+        speakUzbekPhrase("Savolni to'g'ri topdingiz!", true);
+      }, 200);
+    }
+
+    // =========================================================================
+    // 3. LUXURIOUS FLOWING SILK & SATIN BACKGROUND ANIMATION (Matching Images)
+    // =========================================================================
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgWidth, bgHeight;
+    let silkTime = 0;
+
+    const PY_TOKENS = [
+      "def", "while", "if", "elif", "return",
+      "list[]", "append()", "sort()", "min()", "max()",
+      "True", "False", "len()", "sum()"
+    ];
+
+    let floatingNodes = [];
+
+    function resizeBgCanvas() {
+      bgWidth = bgCanvas.width = window.innerWidth;
+      bgHeight = bgCanvas.height = window.innerHeight;
+    }
+
+    class SilkTokenNode {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * bgWidth;
+        this.y = initial ? Math.random() * bgHeight : bgHeight + 30;
+        this.vx = (Math.random() - 0.5) * 0.28;
+        this.vy = -0.18 - Math.random() * 0.32;
+        this.isToken = Math.random() < 0.42;
+        this.token = PY_TOKENS[Math.floor(Math.random() * PY_TOKENS.length)];
+        this.size = this.isToken ? 11 + Math.random() * 3 : 2.5 + Math.random() * 2.5;
+        this.alpha = 0.22 + Math.random() * 0.22;
+        const palette = ['#3898C6', '#2A9D8F', '#529E6B', '#64748B'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+      }
+      update() {
+        this.x += this.vx + Math.sin(silkTime * 0.8 + this.y * 0.01) * 0.15;
+        this.y += this.vy;
+        if (this.y < -40 || this.x < -60 || this.x > bgWidth + 60) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        bgCtx.save();
+        bgCtx.globalAlpha = this.alpha;
+        if (this.isToken) {
+          bgCtx.font = `500 ${Math.round(this.size)}px 'Fira Code', monospace`;
+          bgCtx.fillStyle = this.color;
+          bgCtx.fillText(this.token, this.x, this.y);
+        } else {
+          bgCtx.beginPath();
+          bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          bgCtx.fillStyle = this.color;
+          bgCtx.fill();
+        }
+        bgCtx.restore();
+      }
+    }
+
+    function initBgAnimation() {
+      resizeBgCanvas();
+      const count = Math.min(42, Math.floor((bgWidth * bgHeight) / 30000));
+      floatingNodes = Array.from({ length: count }, () => new SilkTokenNode());
+    }
+
+    // Draws smooth satin folds inspired by the 4 uploaded silk fabric images
+    function drawSilkRibbon(baseY, amplitude, freq, speed, colorStart, colorEnd, opacity) {
+      bgCtx.save();
+      bgCtx.globalAlpha = opacity;
+      bgCtx.beginPath();
+      bgCtx.moveTo(0, bgHeight);
+
+      for (let x = 0; x <= bgWidth; x += 24) {
+        const y =
+          baseY +
+          Math.sin(x * freq + silkTime * speed) * amplitude +
+          Math.cos(x * freq * 0.55 - silkTime * speed * 0.7) * (amplitude * 0.5);
+        bgCtx.lineTo(x, y);
+      }
+
+      bgCtx.lineTo(bgWidth, bgHeight);
+      bgCtx.closePath();
+
+      const grad = bgCtx.createLinearGradient(0, baseY - amplitude, bgWidth, bgHeight);
+      grad.addColorStop(0, colorStart);
+      grad.addColorStop(0.5, '#FFFDF9');
+      grad.addColorStop(1, colorEnd);
+
+      bgCtx.fillStyle = grad;
+      bgCtx.fill();
+      bgCtx.restore();
+    }
+
+    function animateBg() {
+      silkTime += 0.012;
+
+      // Warm Ivory & Pearl Cream Silk Base (#FAF6EE -> #F3ECE0)
+      const baseGrad = bgCtx.createLinearGradient(0, 0, bgWidth, bgHeight);
+      baseGrad.addColorStop(0, '#FAF6EE');
+      baseGrad.addColorStop(0.5, '#F6F0E4');
+      baseGrad.addColorStop(1, '#F1E9DA');
+      bgCtx.fillStyle = baseGrad;
+      bgCtx.fillRect(0, 0, bgWidth, bgHeight);
+
+      // Undulating Pastel Satin Waves (Sky Blue, Mint Aqua, Sage Green)
+      drawSilkRibbon(bgHeight * 0.18, 65, 0.0022, 0.85, '#B8E6FA', '#D8F1FC', 0.42);
+      drawSilkRibbon(bgHeight * 0.42, 75, 0.0018, -0.65, '#A3EAE4', '#D2F7F4', 0.36);
+      drawSilkRibbon(bgHeight * 0.68, 60, 0.0025, 0.75, '#B5D9B5', '#DCF0DC', 0.38);
+
+      // Subtle floating Python syntax nodes
+      floatingNodes.forEach(node => {
+        node.update();
+        node.draw();
+      });
+
+      requestAnimationFrame(animateBg);
+    }
+
+    // =========================================================================
+    // 4. REFINED KINETIC "BUF!" PARTICLE & SHOCKWAVE SYSTEM
+    // =========================================================================
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let burstParticles = [];
+    let shockwaves = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+
+    function triggerBufExplosion() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+
+      const overlay = document.getElementById('centerBufOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }, 1050);
+
+      // Elegant satin-toned ripple rings
+      shockwaves.push({ x: cx, y: cy, radius: 14, alpha: 0.75, color: '#3898C6' });
+      shockwaves.push({ x: cx, y: cy, radius: 6, alpha: 0.65, color: '#2A9D8F' });
+
+      // Sleek geometric light shards in Sky Blue, Mint & Sage
+      const colors = ['#3898C6', '#2A9D8F', '#529E6B', '#7CCCEB', '#9EEAE4'];
+      for (let i = 0; i < 48; i++) {
+        const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.15;
+        const speed = 3.5 + Math.random() * 8.5;
+        burstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: 3 + Math.random() * 4.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.9,
+          decay: 0.018 + Math.random() * 0.012,
+          gravity: 0.14,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.18
+        });
+      }
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.radius += 14;
+        sw.alpha -= 0.028;
+        if (sw.alpha <= 0) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.beginPath();
+        fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        fxCtx.strokeStyle = sw.color;
+        fxCtx.lineWidth = 2.5;
+        fxCtx.globalAlpha = sw.alpha;
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.96;
+        p.alpha -= p.decay;
+        p.rotation += p.rotSpeed;
+
+        if (p.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rotation);
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6, 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(animateFx);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeBgCanvas();
+      resizeFxCanvas();
+    });
+
+    // =========================================================================
+    // 5. QUIZ STATE & GAME LOGIC (All 60 Questions Preserved)
+    // =========================================================================
+    let currentMode = 'all';
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let answeredCurrent = false;
+    let topicStats = {};
+
+    function resetTopicStats() {
+      topicStats = {
+        1: { total: 0, correct: 0 },
+        2: { total: 0, correct: 0 },
+        3: { total: 0, correct: 0 },
+        4: { total: 0, correct: 0 },
+        5: { total: 0, correct: 0 }
+      };
+    }
+
+    function startGame(mode) {
+      initAudio();
+      stopAllSpeech();
+      currentMode = mode;
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      answeredCurrent = false;
+      resetTopicStats();
+
+      if (mode === 'easy') {
+        activeQuestions = QUESTION_BANK.filter(q => q.difficulty === 'easy');
+      } else if (mode === 'medium') {
+        activeQuestions = QUESTION_BANK.filter(q => q.difficulty === 'medium');
+      } else if (mode === 'hard') {
+        activeQuestions = QUESTION_BANK.filter(q => q.difficulty === 'hard');
+      } else {
+        activeQuestions = [...QUESTION_BANK];
+      }
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function goHome() {
+      stopAllSpeech();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function restartCurrentMode() {
+      startGame(currentMode);
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById('questionNumberDisplay').textContent = currentIndex + 1;
+      document.getElementById('questionProgressText').textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById('scoreCount').textContent = score;
+      document.getElementById('streakCount').textContent = streak;
+
+      const progressPct = (currentIndex / total) * 100;
+      document.getElementById('progressBar').style.width = `${Math.max(3, progressPct)}%`;
+
+      const diffBadge = document.getElementById('difficultyBadge');
+      if (q.difficulty === 'easy') {
+        diffBadge.textContent = 'Sodda daraja';
+        diffBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#DCF0DC] text-[#2E5E3E] border border-[#A9D1A9]';
+      } else if (q.difficulty === 'medium') {
+        diffBadge.textContent = "O'rtacha daraja";
+        diffBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#D2F7F4] text-[#1E7A70] border border-[#9EEAE4]';
+      } else {
+        diffBadge.textContent = 'Murakkab daraja';
+        diffBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#D8F1FC] text-[#216E94] border border-[#AEE2F8]';
+      }
+
+      document.getElementById('topicBadge').textContent = TOPICS[q.topicId];
+
+      document.getElementById('questionText').textContent = q.question;
+      const codeWrapper = document.getElementById('codeBlockWrapper');
+      if (q.code) {
+        document.getElementById('questionCode').textContent = q.code;
+        codeWrapper.classList.remove('hidden');
+      } else {
+        codeWrapper.classList.add('hidden');
+      }
+
+      document.getElementById('feedbackPanel').classList.add('hidden');
+      document.getElementById('correctFeedbackBox').classList.add('hidden');
+      document.getElementById('correctFeedbackBox').classList.remove('flex');
+      document.getElementById('wrongFeedbackBox').classList.add('hidden');
+      document.getElementById('wrongFeedbackBox').classList.remove('flex');
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left p-4 rounded-2xl flex items-center gap-3.5 group';
+        btn.onclick = () => selectAnswer(idx);
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-xl bg-[#F3ECE0] group-hover:bg-[#AEE2F8]/60 text-slate-700 border border-[#DFD5C5] flex items-center justify-center font-extrabold text-xs transition">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-semibold text-slate-800 break-words leading-snug">
+            ${escapeHtml(optText)}
+          </span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = activeQuestions[currentIndex];
+      const buttons = document.querySelectorAll('#optionsContainer .option-btn');
+      const isCorrect = selectedIndex === q.correct;
+
+      topicStats[q.topicId].total += 1;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.add('option-correct');
+          btn.querySelector('span:first-child').className =
+            'w-8 h-8 shrink-0 rounded-xl bg-[#4A8B5C] text-white flex items-center justify-center font-extrabold text-xs';
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add('option-wrong');
+          btn.querySelector('span:first-child').className =
+            'w-8 h-8 shrink-0 rounded-xl bg-rose-600 text-white flex items-center justify-center font-extrabold text-xs';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      const feedbackPanel = document.getElementById('feedbackPanel');
+      feedbackPanel.classList.remove('hidden');
+
+      if (isCorrect) {
+        score += 1;
+        streak += 1;
+        topicStats[q.topicId].correct += 1;
+
+        document.getElementById('scoreCount').textContent = score;
+        document.getElementById('streakCount').textContent = streak;
+
+        const correctBox = document.getElementById('correctFeedbackBox');
+        document.getElementById('correctExplanation').textContent = q.explanation;
+        correctBox.classList.remove('hidden');
+        correctBox.classList.add('flex');
+
+        triggerBufExplosion();
+        playBufSoundEffect();
+        setTimeout(() => {
+          speakUzbekPhrase("Savolni to'g'ri topdingiz!", true);
+        }, 160);
+      } else {
+        streak = 0;
+        document.getElementById('streakCount').textContent = streak;
+
+        const wrongBox = document.getElementById('wrongFeedbackBox');
+        document.getElementById('wrongExplanation').textContent =
+          `To'g'ri javob: "${q.options[q.correct]}". ${q.explanation}`;
+        wrongBox.classList.remove('hidden');
+        wrongBox.classList.add('flex');
+
+        playWrongSoundEffect();
+        setTimeout(() => {
+          speakUzbekPhrase("Keyingi safar albatta topasiz!", false);
+        }, 200);
+      }
+
+      setTimeout(() => {
+        feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    function nextQuestion() {
+      stopAllSpeech();
+      currentIndex += 1;
+      if (currentIndex < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      const wrong = total - score;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById('resTotal').textContent = total;
+      document.getElementById('resCorrect').textContent = score;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+
+      const badgeIcon = document.getElementById('resultBadgeIcon');
+      const subtitleEl = document.getElementById('resultSubtitle');
+      badgeIcon.textContent = `${pct}%`;
+
+      if (pct >= 85) {
+        subtitleEl.textContent = "A'lo daraja! Siz Python asoslarini juda puxta o'zlashtirgansiz.";
+        triggerBufExplosion();
+        playBufSoundEffect();
+      } else if (pct >= 60) {
+        subtitleEl.textContent = "Yaxshi natija! Biroz mashq qilsangiz, yanada yuqori natijaga erishasiz.";
+      } else {
+        subtitleEl.textContent = "Yaxshi boshlanish! Mavzularni takrorlab, qayta urinib ko'ring.";
+      }
+
+      const breakdownList = document.getElementById('topicBreakdownList');
+      breakdownList.innerHTML = '';
+
+      Object.keys(TOPICS).forEach(tId => {
+        const stat = topicStats[tId];
+        if (stat.total === 0) return;
+        const tPct = Math.round((stat.correct / stat.total) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-slate-700">${TOPICS[tId]}</span>
+            <span class="text-[#216E94]">${stat.correct} / ${stat.total} (${tPct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#EFE7D8] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-[#3898C6] via-[#2A9D8F] to-[#529E6B] transition-all duration-700" style="width: ${tPct}%"></div>
+          </div>
+        `;
+        breakdownList.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      initBgAnimation();
+      animateBg();
+      resizeFxCanvas();
+      animateFx();
+    };
+  </script>
+</body>
+</html>
